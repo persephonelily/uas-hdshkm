@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matan Hadis Hukum – UAS</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Lora (Editorial Heading), DM Sans (Clean Body), Amiri (Arabic Matan) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"DM Sans"', 'sans-serif'],
+                        serif: ['"Lora"', 'serif'],
+                        arabic: ['"Amiri"', 'serif'],
+                    },
+                    colors: {
+                        rosewood: {
+                            50: '#fdf4f6',
+                            100: '#fae8ed',
+                            200: '#f4d0da',
+                            300: '#e9adbf',
+                            400: '#d87f9b',
+                            500: '#c25e7d',
+                            600: '#a84766',
+                            700: '#8d3853',
+                            800: '#753147',
+                            900: '#5e293a',
+                        },
+                        cream: {
+                            50: '#fcfaf7',
+                            100: '#f7f2ec',
+                            200: '#efe5db',
+                            300: '#e2d2c3',
+                            400: '#ceb6a1',
+                        },
+                        peach: {
+                            50: '#fef7f2',
+                            100: '#fdece1',
+                            200: '#fad5be',
+                            700: '#9a5430',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #fbf7f4;
+            color: #3d2c32;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        /* Teks Arab jelas, tebal, dan harakat lega */
+        .arabic-text {
+            font-family: 'Amiri', serif;
+            direction: rtl;
+            text-align: right;
+            line-height: 2.7;
+            font-size: 1.55rem;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f7f2ec;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d87f9b;
+            border-radius: 4px;
+        }
+
+        /* Hiasan titik lembut di samping layar besar */
+        .dot-decor-left {
+            position: fixed;
+            left: 0;
+            top: 18%;
+            width: 64px;
+            height: 360px;
+            background-image: radial-gradient(#d87f9b 1.8px, transparent 1.8px);
+            background-size: 18px 18px;
+            opacity: 0.16;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .dot-decor-right {
+            position: fixed;
+            right: 0;
+            top: 28%;
+            width: 64px;
+            height: 360px;
+            background-image: radial-gradient(#c25e7d 1.8px, transparent 1.8px);
+            background-size: 18px 18px;
+            opacity: 0.14;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Hide horizontal scrollbar on tab bar */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col relative">
+
+    <!-- Hiasan Titik Samping (Desktop) -->
+    <div class="dot-decor-left hidden lg:block"></div>
+    <div class="dot-decor-right hidden lg:block"></div>
+
+    <!-- Top Info Bar -->
+    <div class="bg-rosewood-700 text-cream-50 text-xs py-2 px-4 text-center font-medium flex items-center justify-center gap-2 border-b border-rosewood-800 z-20">
+        <span class="bg-peach-100 text-rosewood-900 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider">Persiapan UAS</span>
+        <span>Matan &amp; Arti Hadis Hukum + Kata Kunci Pengingat</span>
+    </div>
+
+    <!-- Sticky Header -->
+    <header class="bg-rosewood-600 text-white shadow-sm sticky top-0 z-40 border-b-4 border-rosewood-700">
+        <div class="max-w-5xl mx-auto px-4 py-4 sm:px-6 flex flex-col sm:flex-row justify-between items-center gap-3">
+            
+            <div class="text-center sm:text-left">
+                <h1 class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-cream-50 flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                    <span>Matan Hadis Hukum</span>
+                    <span class="font-sans text-xs bg-rosewood-100 text-rosewood-900 px-2.5 py-0.5 rounded-md font-bold">UAS.ver</span>
+                </h1>
+            </div>
+
+            <!-- Quick Toggle All Arti Button -->
+            <div class="flex items-center gap-2.5">
+                <button onclick="toggleAllArti()" class="bg-cream-100 hover:bg-cream-200 text-rosewood-900 font-semibold px-3.5 py-2 rounded-xl text-xs transition shadow-sm border border-rosewood-200 flex items-center gap-2 cursor-pointer">
+                    <i id="toggle-all-icon" class="fa-regular fa-eye-slash"></i>
+                    <span id="toggle-all-text">Sembunyikan Semua Arti</span>
+                </button>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 flex-grow w-full z-10">
+
+        <!-- Navigation Tabs (1 Button = 1 Matan Hadis) -->
+        <div class="mb-5 overflow-x-auto pb-2 no-scrollbar">
+            <div class="flex space-x-2 min-w-max" id="hadisTabs">
+                <!-- Tabs injected via JS -->
+            </div>
+        </div>
+
+        <!-- Search Input Filter -->
+        <div class="bg-white p-3.5 rounded-2xl shadow-sm border border-rosewood-200/80 mb-6">
+            <div class="relative">
+                <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-rosewood-400">
+                    <i class="fa-solid fa-magnifying-glass text-sm"></i>
+                </div>
+                <input type="text" id="searchInput" onkeyup="filterHadis()" placeholder="Cari judul, kata kunci, atau arti hadis..." 
+                       class="w-full pl-10 pr-4 py-2 rounded-xl border border-rosewood-100 bg-rosewood-50/40 focus:outline-none focus:ring-2 focus:ring-rosewood-400 focus:border-rosewood-400 text-sm text-rosewood-900 placeholder:text-rosewood-400 transition">
+            </div>
+        </div>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="fixed bottom-6 right-6 bg-rosewood-800 text-cream-50 text-xs sm:text-sm px-4 py-3 rounded-xl shadow-lg opacity-0 pointer-events-none transition-all duration-300 z-50 flex items-center gap-2 border border-rosewood-700">
+            <i class="fa-solid fa-circle-check text-peach-200"></i>
+            <span id="toast-message">Berhasil disalin!</span>
+        </div>
+
+        <!-- Hadis Cards Container -->
+        <div id="hadisList" class="space-y-6">
+            <!-- Cards injected via JS -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="noResult" class="hidden text-center py-14 bg-white rounded-3xl border border-rosewood-200 my-4 shadow-sm">
+            <div class="w-14 h-14 mx-auto mb-3 text-rosewood-300 flex items-center justify-center">
+                <i class="fa-solid fa-book-open text-4xl"></i>
+            </div>
+            <h3 class="font-serif text-rosewood-900 font-bold text-lg">Hadis Tidak Ditemukan</h3>
+            <p class="text-rosewood-600/80 text-xs sm:text-sm mt-1">Coba kata kunci lain atau pilih tab "Semua Hadis".</p>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-rosewood-800 text-cream-200 py-6 text-center text-xs border-t-4 border-rosewood-900 mt-10 z-10">
+        <div class="max-w-5xl mx-auto px-4 space-y-1">
+            <p class="font-serif font-bold text-sm text-cream-50">Semangat UAS Hadis Hukum</p>
+            <p class="text-rosewood-200">Ringkasan Matan, Arti, &amp; Kata Kunci Pengingat</p>
+        </div>
+    </footer>
+
+    <!-- Data & Script -->
+    <script>
+        /**
+         * Data 7 Matan Hadis Hukum – UAS (Persis sesuai isi PDF + Kata Kunci Pengingat)
+         */
+        const hadisListData = [
+            {
+                id: 'H1',
+                num: 1,
+                shortTitle: 'Penghalang Saksi',
+                title: 'Hadis Tentang Kesaksian Faktor Penghalang Kesaksian',
+                matan: [
+                    'لَا تَجُوزُ شَهَادَةُ خَائِنٍ وَلَا خَائِنَةٍ، وَلَا ذِي غِمْرٍ عَلَى أَخِيهِ، وَلَا تَجُوزُ شَهَادَةُ الْقَانِعِ لِأَهْلِ الْبَيْتِ'
+                ],
+                arti: [
+                    '“Tidak boleh dijadikan saksi seorang lelaki atau wanita yang berkhianat dan seorang yang menyimpan dendam terhadap saudaranya, juga tidak boleh seorang pembantu bersaksi terhadap tuannya.”'
+                ],
+                keywords: [
+                    'خَائِنٍ / خَائِنَةٍ (Pengkhianat)',
+                    'ذِي غِمْرٍ (Pendendam)',
+                    'الْقَانِعِ لِأَهْلِ الْبَيْتِ (Pembantu)'
+                ],
+                reminder: '3 penghalang kesaksian: Pengkhianat, Pendendam terhadap saudaranya, dan Pembantu untuk tuannya.'
+            },
+            {
+                id: 'H2',
+                num: 2,
+                shortTitle: 'Bukti Lahiriah',
+                title: 'Hadis Tentang Paradigma Bukti Lahiriah (Zhahir) & Uji Kredibilitas Saksi (Tazkiyah)',
+                matan: [
+                    'إِنَّ أُنَاسًا كَانُوا يُؤْخَذُونَ بِالْوَحْيِ فِي عَهْدِ رَسُولِ اللَّهِ ﷺ، وَإِنَّ الْوَحْيَ قَدِ انْقَطَعَ، وَإِنَّمَا نَأْخُذُكُمُ الْآنَ بِمَا ظَهَرَ لَنَا مِنْ أَعْمَالِكُمْ'
+                ],
+                arti: [
+                    '“Sewaktu Rasulullah ﷺ masih hidup, masyarakat diadili dengan wahyu. Wahyu sudah terhenti dan sekarang kami menghukum kalian berdasarkan apa yang kalian lakukan.”'
+                ],
+                keywords: [
+                    'بِالْوَحْيِ (Dulu via wahyu)',
+                    'قَدِ انْقَطَعَ (Wahyu terhenti)',
+                    'بِمَا ظَهَرَ (Yang tampak lahiriah)'
+                ],
+                reminder: 'Wahyu sudah berhenti (Qad inqatha’a), maka hukum sekarang berdasar bukti lahiriah (Bima zhahara).'
+            },
+            {
+                id: 'H3',
+                num: 3,
+                shortTitle: 'Kesaksian Palsu',
+                title: 'Hadis Tentang Larangan Kesaksian Palsu & Kepastian Pengetahuan Saksi',
+                matan: [
+                    'أَنَّهُ عَدَّ شَهَادَةَ الزُّورِ فِي أَكْبَرِ الْكَبَائِرِ',
+                    'أَلَا أُنَبِّئُكُمْ بِأَكْبَرِ الْكَبَائِرِ؟ ثَلَاثًا، قَالُوا: بَلَى. قَالَ: الْإِشْرَاكُ بِاللَّهِ، وَعُقُوقُ الْوَالِدَيْنِ. وَجَلَسَ وَكَانَ مُتَّكِئًا ثُمَّ قَالَ: أَلَا وَقَوْلُ الزُّورِ'
+                ],
+                arti: [
+                    'Beliau mengategorikan persaksian bohong itu sebagai dosa besar.',
+                    '“Maukah kalian aku tunjukkan tiga dosa yang terbesar?” Para sahabat menjawab, “Tentu, ya Rasulullah.” Beliau bersabda, “Menyekutukan Allah, durhaka terhadap kedua orang tua.” Lalu beliau merubah posisinya dari bertelekan ke posisi duduk dan bersabda, “Ketahuilah! Dan persaksian dusta.” Abu Bakrah berkata, “Beliau mengulang-ulang kata itu sehingga kami berharap semoga beliau diam.”'
+                ],
+                keywords: [
+                    'أَكْبَرِ الْكَبَائِرِ (Dosa terbesar)',
+                    'الْإِشْرَاكُ وَعُقُوقُ (Syirik & durhaka)',
+                    'شَهَادَةَ / قَوْلُ الزُّورِ (Saksi dusta)'
+                ],
+                reminder: '3 dosa terbesar: Syirik, Durhaka orang tua, lalu Nabi duduk tegak mengulang-ulang Saksi Dusta (Az-Zur).'
+            },
+            {
+                id: 'H4',
+                num: 4,
+                shortTitle: '1 Saksi + Sumpah',
+                title: 'Hadis Tentang Alat Bukti Gabungan: Satu Saksi + Sumpah Penggugat',
+                matan: [
+                    'قَضَى بِيَمِينٍ وَشَاهِدٍ'
+                ],
+                arti: [
+                    '“Rasulullah menetapkan hukum dengan sumpah dan dengan seorang saksi.”'
+                ],
+                keywords: [
+                    'قَضَى (Menetapkan hukum)',
+                    'بِيَمِينٍ (Dengan sumpah)',
+                    'وَشَاهِدٍ (Dan 1 saksi)'
+                ],
+                reminder: 'Matan terpendek (3 kata): Qadha (memutus) + Biyaminin (sumpah) + Wa syahidin (1 saksi).'
+            },
+            {
+                id: 'H5',
+                num: 5,
+                shortTitle: 'Beban Pembuktian',
+                title: 'Hadis Tentang Asas Beban Pembuktian (Burden of Proof)',
+                matan: [
+                    'لَوْ يُعْطَى النَّاسُ بِدَعْوَاهُمْ لَادَّعَى نَاسٌ دِمَاءَ رِجَالٍ وَأَمْوَالَهُمْ، وَلَكِنَّ الْيَمِينَ عَلَى الْمُدَّعَى عَلَيْهِ',
+                    'الْبَيِّنَةُ عَلَى الْمُدَّعِي وَالْيَمِينُ عَلَى مَنْ أَنْكَرَ'
+                ],
+                arti: [
+                    '“Jika orang-orang diberi kebebasan menuduh niscaya mereka akan sembarangan menuduh orang lain telah membunuh atau menuntut harta orang lain. Tetapi bagi orang yang terdakwa wajib memberikan sumpah.”',
+                    '“Bagi yang mengklaim wajib memberikan bukti dan bagi yang mengingkari tuduhan wajib memberikan sumpah.”'
+                ],
+                keywords: [
+                    'دِمَاءَ وَأَمْوَالَهُمْ (Darah & harta)',
+                    'الْبَيِّنَةُ عَلَى الْمُدَّعِي (Bukti: Penggugat)',
+                    'الْيَمِينُ عَلَى مَنْ أَنْكَرَ (Sumpah: Tergugat)'
+                ],
+                reminder: 'Penggugat (Al-Mudda’i) wajib bawa Bukti (Bayyinah); Tergugat/Pengingkar wajib Sumpah (Yamin).'
+            },
+            {
+                id: 'H6',
+                num: 6,
+                shortTitle: 'Undian Sumpah',
+                title: 'Hadis Tentang Mekanisme Undian (Istiham/Qur\'ah) & Perdamaian (Shulh)',
+                matan: [
+                    'عَرَضَ عَلَى قَوْمٍ الْيَمِينَ، فَأَسْرَعُوا، فَأَمَرَ أَنْ يُسْهَمَ بَيْنَهُمْ فِي الْيَمِينِ: أَيُّهُمْ يَحْلِفُ'
+                ],
+                arti: [
+                    '“Nabi ﷺ menawarkan sumpah kepada segolongan orang yang akan diadili, lalu (masing-masing mereka ingin lebih dahulu) memberikan sumpahnya. Kemudian beliau memerintahkan untuk mengundi siapa yang akan memberikan sumpahnya.”'
+                ],
+                keywords: [
+                    'فَأَسْرَعُوا (Berebut cepat)',
+                    'أَنْ يُسْهَمَ بَيْنَهُمْ (Diundi)',
+                    'أَيُّهُمْ يَحْلِفُ (Siapa yang bersumpah)'
+                ],
+                reminder: 'Saat ditawarkan sumpah mereka berebut (Fa’asra’u) → Solusinya diundi (Yusham) siapa yang bersumpah.'
+            },
+            {
+                id: 'H7',
+                num: 7,
+                shortTitle: 'Sengketa Nihil Bukti',
+                title: 'Hadis Tentang Resolusi Sengketa Nihil Bukti & Status Pemegang Barang (Daakhil)',
+                matan: [
+                    'أَنَّ رَجُلَيْنِ اخْتَصَمَا فِي دَابَّةٍ، وَلَيْسَ لِوَاحِدٍ مِنْهُمَا بَيِّنَةٌ، فَقَضَى بِهَا رَسُولُ اللَّهِ ﷺ بَيْنَهُمَا نِصْفَيْنِ'
+                ],
+                arti: [
+                    '“Ada dua orang yang sedang bertengkar, masing-masing mengakui sebagai pemilik seekor unta, sementara keduanya tidak dapat menunjukkan bukti yang jelas. Kemudian kasus mereka itu diajukan kepada Rasulullah ﷺ. Lantas beliau memutuskan untuk membagi dua binatang tersebut.”'
+                ],
+                keywords: [
+                    'اخْتَصَمَا فِي دَابَّةٍ (Sengketa unta)',
+                    'لَيْسَ ... بَيِّنَةٌ (Nihil bukti)',
+                    'بَيْنَهُمَا نِصْفَيْنِ (Dibagi dua)'
+                ],
+                reminder: '2 orang bersengketa unta (Dabbah) tanpa bukti (Laisa bayyinah) → Diputus bagi dua (Nishfain).'
+            }
+        ];
+
+        let currentActiveTab = 'H1';
+        let allArtiVisible = true;
+
+        /**
+         * Render Navigation Tabs (1 Button = 1 Hadis + Semua)
+         */
+        function renderTabs() {
+            const tabContainer = document.getElementById('hadisTabs');
+            let html = '';
+
+            hadisListData.forEach(item => {
+                html += `
+                    <button onclick="switchTab('${item.id}')" id="tab-${item.id}" class="tab-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 cursor-pointer bg-white text-rosewood-800 hover:bg-rosewood-50 border border-rosewood-200">
+                        <span>Hadis ${item.num}</span>
+                        <span class="text-[11px] opacity-80 font-normal">(${item.shortTitle})</span>
+                    </button>
+                `;
+            });
+
+            html += `
+                <button onclick="switchTab('ALL')" id="tab-ALL" class="tab-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 cursor-pointer bg-peach-100 text-peach-700 border border-peach-200 hover:bg-peach-200/70">
+                    <i class="fa-solid fa-list-ul text-xs"></i>
+                    <span>Semua Hadis</span>
+                </button>
+            `;
+
+            tabContainer.innerHTML = html;
+        }
+
+        /**
+         * Render All 7 Hadis Cards
+         */
+        function renderCards() {
+            const container = document.getElementById('hadisList');
+            let html = '';
+
+            hadisListData.forEach(item => {
+                const matanHtml = item.matan.map((m, idx) => `
+                    <div class="${idx > 0 ? 'mt-4 pt-4 border-t border-rosewood-200/60' : ''}">
+                        ${item.matan.length > 1 ? `<div class="text-[11px] font-bold text-rosewood-500 mb-1 uppercase">Matan ${idx + 1}</div>` : ''}
+                        <p class="arabic-text text-rosewood-900">
+                            <span class="bg-rosewood-100/75 text-rosewood-900 px-3 py-1 rounded-lg border border-rosewood-200/80 inline-block leading-[2.45]">${m}</span>
+                        </p>
+                    </div>
+                `).join('');
+
+                const artiHtml = item.arti.map((a, idx) => `
+                    <p class="${idx > 0 ? 'pt-2 border-t border-cream-200' : ''}">
+                        ${item.arti.length > 1 ? `<strong class="text-rosewood-700 mr-1">${idx + 1}.</strong>` : ''}<em>${a}</em>
+                    </p>
+                `).join('');
+
+                const keywordChips = item.keywords.map(k => `
+                    <span class="inline-block px-3 py-1 rounded-lg bg-white border border-rosewood-200 text-xs font-medium text-rosewood-800 shadow-2xs">
+                        ${k}
+                    </span>
+                `).join('');
+
+                html += `
+                    <article class="hadis-card bg-white rounded-3xl shadow-sm border border-rosewood-200/90 overflow-hidden transition hover:border-rosewood-300" data-id="${item.id}">
+                        
+                        <!-- Card Header -->
+                        <div class="bg-gradient-to-r from-rosewood-100/90 to-cream-100 px-5 sm:px-6 py-4 border-b border-rosewood-200/80 flex flex-wrap justify-between items-center gap-2">
+                            <div class="flex items-center gap-2.5">
+                                <span class="px-3 py-1 rounded-xl text-xs font-bold bg-rosewood-600 text-white shadow-sm">HADIS ${item.num}</span>
+                                <h2 class="font-serif text-sm sm:text-base font-bold text-rosewood-900">${item.title}</h2>
+                            </div>
+                        </div>
+
+                        <!-- Card Body -->
+                        <div class="p-5 sm:p-6 space-y-5">
+                            
+                            <!-- Matan Arab Box -->
+                            <div class="bg-cream-50 p-5 rounded-2xl border border-cream-200">
+                                <div class="text-[11px] text-rosewood-600 font-bold mb-2 uppercase tracking-wider">Matan:</div>
+                                ${matanHtml}
+                            </div>
+
+                            <!-- Kata Kunci Pengingat Box -->
+                            <div class="bg-rosewood-50/80 rounded-2xl border border-rosewood-200/80 p-4 sm:p-5 space-y-3">
+                                <div class="flex items-center gap-2 text-xs font-bold text-rosewood-800 uppercase tracking-wider">
+                                    <i class="fa-solid fa-key text-rosewood-500"></i>
+                                    <span>Kata Kunci Pengingat</span>
+                                </div>
+                                <div class="flex flex-wrap gap-2">
+                                    ${keywordChips}
+                                </div>
+                                <p class="text-xs sm:text-sm text-rosewood-900 bg-white/80 px-3.5 py-2.5 rounded-xl border border-rosewood-100 leading-relaxed">
+                                    <strong class="text-rosewood-700">Ingat Cepat:</strong> ${item.reminder}
+                                </p>
+                            </div>
+
+                            <!-- Arti / Terjemahan Box -->
+                            <div class="arti-block bg-peach-50/70 rounded-2xl border border-peach-200/90 overflow-hidden">
+                                <button onclick="toggleSingleArti(this)" class="w-full px-5 py-3 flex justify-between items-center text-left font-bold text-xs sm:text-sm text-peach-700 bg-peach-100/70 hover:bg-peach-100 transition cursor-pointer">
+                                    <span class="flex items-center gap-2">
+                                        <i class="fa-solid fa-book-open text-rosewood-500"></i>
+                                        <span>Arti Hadis</span>
+                                    </span>
+                                    <span class="single-toggle-label text-[11px] font-semibold opacity-80">Sembunyikan</span>
+                                </button>
+                                <div class="arti-content p-5 text-sm text-slate-700 space-y-2.5 border-t border-peach-200/70 bg-white leading-relaxed">
+                                    ${artiHtml}
+                                </div>
+                            </div>
+
+                            <!-- Card Footer -->
+                            <div class="pt-2 flex justify-between items-center text-xs text-rosewood-600/80 border-t border-cream-200">
+                                <span class="italic">Hadis ${item.num} dari 7</span>
+                                <button onclick="copyHadis(this)" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-rosewood-600 hover:bg-rosewood-700 text-white font-medium transition shadow-sm cursor-pointer">
+                                    <i class="fa-regular fa-copy"></i>
+                                    <span>Salin Ringkas</span>
+                                </button>
+                            </div>
+
+                        </div>
+                    </article>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        /**
+         * Switch Active Tab
+         */
+        function switchTab(tabId) {
+            currentActiveTab = tabId;
+            const allBtns = document.querySelectorAll('.tab-btn');
+
+            allBtns.forEach(btn => {
+                if (btn.id === 'tab-ALL') {
+                    btn.className = 'tab-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 cursor-pointer bg-peach-100 text-peach-700 border border-peach-200 hover:bg-peach-200/70';
+                } else {
+                    btn.className = 'tab-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 cursor-pointer bg-white text-rosewood-800 hover:bg-rosewood-50 border border-rosewood-200';
+                }
+            });
+
+            const activeBtn = document.getElementById(`tab-${tabId}`);
+            if (activeBtn) {
+                activeBtn.className = 'tab-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 cursor-pointer bg-rosewood-600 text-white shadow-sm border border-rosewood-700';
+            }
+
+            filterHadis();
+        }
+
+        /**
+         * Filter Hadis by Active Tab & Search Query
+         */
+        function filterHadis() {
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
+            const cards = document.querySelectorAll('.hadis-card');
+            let visibleCount = 0;
+
+            cards.forEach(card => {
+                const text = card.textContent.toLowerCase();
+                const cardId = card.getAttribute('data-id');
+
+                const matchesSearch = text.includes(query);
+                const matchesTab = (currentActiveTab === 'ALL') || (cardId === currentActiveTab);
+
+                if (matchesSearch && matchesTab) {
+                    card.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            const noResultEl = document.getElementById('noResult');
+            if (visibleCount === 0) {
+                noResultEl.classList.remove('hidden');
+            } else {
+                noResultEl.classList.add('hidden');
+            }
+        }
+
+        /**
+         * Toggle All Arti Visibility (Self-test mode)
+         */
+        function toggleAllArti() {
+            allArtiVisible = !allArtiVisible;
+            const contents = document.querySelectorAll('.arti-content');
+            const labels = document.querySelectorAll('.single-toggle-label');
+            const topText = document.getElementById('toggle-all-text');
+            const topIcon = document.getElementById('toggle-all-icon');
+
+            contents.forEach(el => {
+                el.style.display = allArtiVisible ? 'block' : 'none';
+            });
+            labels.forEach(lbl => {
+                lbl.textContent = allArtiVisible ? 'Sembunyikan' : 'Tampilkan';
+            });
+
+            topText.textContent = allArtiVisible ? 'Sembunyikan Semua Arti' : 'Tampilkan Semua Arti';
+            topIcon.className = allArtiVisible ? 'fa-regular fa-eye-slash' : 'fa-regular fa-eye';
+        }
+
+        /**
+         * Toggle Single Card Arti Visibility
+         */
+        function toggleSingleArti(btn) {
+            const block = btn.closest('.arti-block');
+            const content = block.querySelector('.arti-content');
+            const label = btn.querySelector('.single-toggle-label');
+
+            if (content.style.display === 'none') {
+                content.style.display = 'block';
+                label.textContent = 'Sembunyikan';
+            } else {
+                content.style.display = 'none';
+                label.textContent = 'Tampilkan';
+            }
+        }
+
+        /**
+         * Copy Hadis Text using execCommand for iframe compatibility
+         */
+        function copyHadis(buttonEl) {
+            try {
+                const card = buttonEl.closest('.hadis-card');
+                const title = card.querySelector('h2').innerText;
+                const matanTexts = Array.from(card.querySelectorAll('.arabic-text')).map(el => el.innerText.trim()).join('\n');
+                const artiText = card.querySelector('.arti-content').innerText.trim();
+
+                const textToCopy = `[${title}]\n\nMATAN:\n${matanTexts}\n\nARTI:\n${artiText}`;
+
+                const dummy = document.createElement('textarea');
+                dummy.value = textToCopy;
+                document.body.appendChild(dummy);
+                dummy.select();
+                document.execCommand('copy');
+                document.body.removeChild(dummy);
+
+                showToast('Matan & arti berhasil disalin!');
+            } catch (err) {
+                showToast('Gagal menyalin teks.');
+            }
+        }
+
+        /**
+         * Show Toast Message
+         */
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('opacity-0', 'pointer-events-none');
+            toast.classList.add('opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0', 'pointer-events-none');
+            }, 2400);
+        }
+
+        // Initialize on window load
+        window.onload = function () {
+            renderTabs();
+            renderCards();
+            switchTab('H1');
+        };
+    </script>
+</body>
+</html>
